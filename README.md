@@ -100,7 +100,7 @@ We would like to express our sincere gratitude to **Manycore Tech Inc.** for pro
 ```bibtex
 @misc{huang2026controllabletexturetilingtransformed,
     title={Controllable Texture Tiling with Transformed RoPE-Enhanced Diffusion Models}, 
-    author={Junrong Huang and Zhiyuan Zhang and Rui Tang and Hongbo Fu and Jnig Liao},
+    author={Junrong Huang and Zhiyuan Zhang and Rui Tang and Hongbo Fu and Jing Liao},
     year={2026},
     eprint={2606.22945},
     archivePrefix={arXiv},
