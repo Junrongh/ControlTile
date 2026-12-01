@@ -51,11 +51,18 @@ def train(args: Args):
     trainer.fit(model, data_module, ckpt_path=args.resume)
 
 def test(args: Args):
+    if not args.ckpt or not os.path.isfile(args.ckpt):
+        raise FileNotFoundError(
+            f"Test checkpoint not found: {args.ckpt!r}. "
+            "Place the downloaded checkpoint at ckpt/model-lora.ckpt or pass --ckpt."
+        )
+
     data_module = DataModule(args)
-    data_module.setup()
+    data_module.setup(stage='test')
     test_dataloader = data_module.test_dataloader()
-    model = TpdmModel(args)
-    state_dict = torch.load(args.ckpt, weights_only=True)['state_dict']
+    model = ControlTileModel(args)
+    # The released checkpoint contains only the fine-tuned parameters.
+    state_dict = torch.load(args.ckpt, map_location='cpu', weights_only=True)['state_dict']
     model.load_state_dict(state_dict, strict=False)
 
     if args.seed is not None:
@@ -92,7 +99,7 @@ def test(args: Args):
 if __name__ == '__main__':
 
     print('[cuda available]: ' + str(torch.cuda.is_available()))
-    print('[cuda version]: ' + torch.version.cuda)
+    print('[cuda version]: ' + str(torch.version.cuda))
     print('[cudnn version]: ' + str(torch.backends.cudnn.version()))
 
     import sys

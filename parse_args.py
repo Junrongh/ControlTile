@@ -67,6 +67,7 @@ class Args:
         self.irradiance_column = args.irradiance_column
         self.material_column = args.material_column
         self.condition_column = args.condition_column
+        self.irradiance_exposure = args.irradiance_exposure
 
         valid_resolution = False
         resolution = args.resolution
@@ -107,6 +108,8 @@ def get_parser() -> argparse.ArgumentParser:
     parser.add_argument('--mask_column', type=str, default='mask')
     parser.add_argument('--geometry_column', type=str, default='depth')
     parser.add_argument('--irradiance_column', type=str, default='irradiance')
+    parser.add_argument('--irradiance_exposure', type=float, default=None,
+                        help='Optional exposure adjustment in stops for the irradiance input')
     parser.add_argument('--material_column', type=str, default='mtl')
     parser.add_argument('--condition_column', type=str, default='condition')
     # training strategy

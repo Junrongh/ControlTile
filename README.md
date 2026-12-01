@@ -87,9 +87,19 @@ python run.py train_phase2
 
 ## Testing
 
+From the repository root, with the dataset and checkpoint in the locations shown above:
+
 ```bash
 python run.py test
 ```
+
+For a different dataset directory, checkpoint, or CUDA device, override the defaults:
+
+```bash
+python run.py test --data_dir /path/to/ctile-dataset --ckpt /path/to/model-lora.ckpt --devices 0
+```
+
+The test metadata defaults to `metadata/edit_test_metadata.jsonl` relative to `--data_dir`. Use `--val_metadata` to select a different file. The default test images are written to `output-s42/`.
 
 ## Acknowledgements
 

@@ -269,6 +269,14 @@ class DataModule(L.LightningDataModule):
         self.batch_size = args.batch_size
 
     def setup(self, stage=None):
+        if stage == 'test':
+            self.datasets = {
+                'val': MtlTransformDataset(
+                    self.args, self.args.data_dir, metadata_file=self.args.val_metadata
+                ),
+            }
+            return
+
         train_dataset = MtlTransformDataset(self.args, self.args.data_dir, metadata_file=self.args.metadata)
         val_dataset = MtlTransformDataset(self.args, self.args.data_dir, metadata_file=self.args.val_metadata)
 
